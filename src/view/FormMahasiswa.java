@@ -24,7 +24,7 @@ public class FormMahasiswa extends javax.swing.JFrame {
      */
     public FormMahasiswa() {
         initComponents();
-        String[] kolom = {"No", "NIM", "Nama Mahasiswa", "Program Studi", "IPK"};
+        String[] kolom = {"No", "NIM", "Nama Mahasiswa", "Program Studi", "IPK", "Predikat"};
         tableModel = new DefaultTableModel(kolom, 0);
         tblMahasiswa.setModel(tableModel);
         tampilData();
@@ -37,7 +37,7 @@ public class FormMahasiswa extends javax.swing.JFrame {
 
         for (Mahasiswa m : daftarMahasiswa) {
             Object[] baris = {
-                no++, m.getNim(), m.getNama(), m.getProdi(), String.format("%.2f", m.getIpk())
+                no++, m.getNim(), m.getNama(), m.getProdi(), String.format("%.2f", m.getIpk()), m.getPredikat()
         };
         tableModel.addRow(baris);
         totalIpk += m.getIpk();
@@ -173,17 +173,10 @@ public class FormMahasiswa extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                    .addComponent(txtNama, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGroup(layout.createSequentialGroup()
-                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                    .addComponent(txtNim, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(layout.createSequentialGroup()
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel3)
-                                    .addComponent(jLabel1))))
+                                .addComponent(txtNama, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtNim, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jLabel3)
+                            .addComponent(jLabel1))
                         .addGap(54, 54, 54)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(txtIpk, javax.swing.GroupLayout.Alignment.LEADING)
@@ -203,9 +196,9 @@ public class FormMahasiswa extends javax.swing.JFrame {
                     .addComponent(jLabel1)
                     .addComponent(jLabel2))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtIpk, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtNim, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtNim, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtIpk, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
@@ -253,15 +246,22 @@ public class FormMahasiswa extends javax.swing.JFrame {
     }//GEN-LAST:event_txtNamaActionPerformed
 
     private void btnTambahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTambahActionPerformed
-        // TODO add your handling code here:
+       // TODO add your handling code here:
         String nim   = txtNim.getText().trim();
-    String nama  = txtNama.getText().trim();
-    String prodi = String.valueOf(cmbProdi.getSelectedItem());
+        String nama  = txtNama.getText().trim();
+        String prodi = String.valueOf(cmbProdi.getSelectedItem());
 
     if (nim.isEmpty() || nama.isEmpty() || txtIpk.getText().trim().isEmpty()) {
         JOptionPane.showMessageDialog(this, "NIM, Nama, dan IPK wajib diisi!",
             "Peringatan", JOptionPane.WARNING_MESSAGE);
         return;
+    }
+    for (Mahasiswa m : daftarMahasiswa) {
+            if (m.getNim().equalsIgnoreCase(nim)) {
+                JOptionPane.showMessageDialog(this, "NIM " + nim + " sudah terdaftar!",
+                    "NIM Duplikat", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
     }
 
     try {
